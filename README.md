@@ -1,46 +1,179 @@
-# Getting Started with Create React App
+# SmileCraft Dental - Modern Dental Clinic Landing Page
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A beautiful, modern, and mobile-first dental clinic landing page built with React, TypeScript, Tailwind CSS, and Framer Motion.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### ✨ Hero Section
+- **Parallax background** with scroll-based animations
+- **Sticky scroll behavior** keeping hero visible until threshold
+- **Fading blur circles** with staggered animations
+- **Animated headlines** with fade + slide-in effects
+- **Scroll-based text color shift** using `scrollYProgress`
+- **3D tilt hover effects** on buttons and cards
+- **Gradient pulse animations** on keywords
+- **Responsive parallax layer stacking**
 
-### `npm start`
+### 🧩 Section-Based Scroll Interactions
+- **Bento grid layout** for treatments with filterable categories
+- **Scroll reveal animations** with staggered text/image effects
+- **Sticky containers** for key sections
+- **Performance-optimized** animations using `whileInView`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### 🛠️ Website Sections
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+#### 1. ✅ Treatments Offered
+- Filterable grid by category (general, cosmetic, orthodontic, surgical)
+- Hover tilt + icon animations for each card
+- Bento grid layout with featured treatment highlighting
 
-### `npm test`
+#### 2. ✅ Our Doctors & Branches
+- Filterable grid by location
+- Doctor cards with qualifications, experience, and ratings
+- Motion entrance animations per doctor
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+#### 3. ✅ Testimonials
+- Grid layout with individual testimonial cards
+- Featured testimonial carousel with navigation
+- Scroll reveal animations from below
 
-### `npm run build`
+#### 4. ✅ Blog
+- Clean grid layout with scroll fade-in
+- Card hover effects with tilt + image zoom
+- Category and date badges
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+#### 5. ✅ Contact Us
+- Google Sheets integration for lead capture
+- Form validation and submission handling
+- Branch information display
+- Emergency contact section
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+#### 6. ✅ WhatsApp Button (Floating)
+- Sticky/fixed WhatsApp button with pulse animation
+- Dynamic WhatsApp link with pre-filled message
+- Hover tooltip and rotation effects
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🎨 Design Features
 
-### `npm run eject`
+- **Mobile-first responsive design**
+- **Modern gradient color schemes** suitable for dental clinics
+- **Glass morphism effects** with backdrop blur
+- **Smooth transitions** and micro-interactions
+- **Accessible design** with proper contrast ratios
+- **Performance optimized** animations
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 🛠️ Tech Stack
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **React 18** with TypeScript
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+- **Lucide React** for icons
+- **Google Sheets Apps Script** for form handling
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## 📦 Installation
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd smilecraft-dental
+   ```
 
-## Learn More
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4. **Open your browser**
+   Navigate to `http://localhost:3000`
+
+## 🔧 Configuration
+
+### Google Sheets Integration
+
+To enable the contact form functionality:
+
+1. Create a Google Sheet to store form submissions
+2. Create a Google Apps Script with the following code:
+
+```javascript
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = e.parameter;
+  
+  sheet.appendRow([
+    new Date(),
+    data.name,
+    data.email,
+    data.mobile,
+    data.message,
+    data.branch
+  ]);
+  
+  return ContentService.createTextOutput('Success');
+}
+```
+
+3. Deploy the script as a web app
+4. Update the `scriptURL` in `src/components/Contact.tsx`
+
+### Customization
+
+- **Colors**: Update the color scheme in `tailwind.config.js`
+- **Content**: Modify data in `src/data/index.ts`
+- **Animations**: Adjust animation parameters in component files
+- **Images**: Replace placeholder images with actual clinic photos
+
+## 📱 Responsive Design
+
+The website is fully responsive and optimized for:
+- Mobile devices (320px+)
+- Tablets (768px+)
+- Desktop (1024px+)
+- Large screens (1280px+)
+
+## ⚡ Performance
+
+- **Lazy loading** for images and components
+- **Optimized animations** using `whileInView`
+- **Minimal bundle size** with tree shaking
+- **Efficient re-renders** with React.memo where appropriate
+
+## 🚀 Deployment
+
+### Build for Production
+```bash
+npm run build
+```
+
+### Deploy to Netlify
+1. Connect your repository to Netlify
+2. Set build command: `npm run build`
+3. Set publish directory: `build`
+
+### Deploy to Vercel
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run: `vercel`
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## 📞 Support
+
+For support or questions, please contact us at support@smilecraftdental.com
+
+---
+
+**Built with ❤️ for modern dental clinics**
